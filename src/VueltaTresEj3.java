@@ -66,14 +66,14 @@ public class VueltaTresEj3 {
                         }
                     case 2:
                         String sqlParaSacar = "SELECT INCIDENCIA.id_incidencia, CICLISTA.nombre, INCIDENCIA.numero_etapa, INCIDENCIA.tipo " +
-                                "FROM INCIDENCIA JOIN CICLISTA ON CICLISTA.id_ciclista = CICLISTA.id_ciclista";
+                                "FROM INCIDENCIA JOIN CICLISTA ON INCIDENCIA.id_ciclista = CICLISTA.id_ciclista";
 
                         Statement statement = connection.createStatement();
                         ResultSet rs = statement.executeQuery(sqlParaSacar);
 
                         System.out.println("Lista de incidencias: ");
                         while (rs.next()) {
-                            System.out.printf("[" + rs.getInt("id_incidencia") + "] " + rs.getString("nombre") + " - Etapa " + rs.getInt("numero_etapa") + " - " + rs.getString("tipo"));
+                            System.out.println("[" + rs.getInt("id_incidencia") + "] " + rs.getString("nombre") + " - Etapa " + rs.getInt("numero_etapa") + " - " + rs.getString("tipo"));
                         }
 
                         break;
