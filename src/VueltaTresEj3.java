@@ -12,7 +12,7 @@ public class VueltaTresEj3 {
 
             Scanner sc = new Scanner(System.in);
             int opcion = -1;
-
+            // Manejo del menu en bucle de while
             while(opcion !=0 ) {
                 System.out.println("--- MENU ---");
                 System.out.println("1. Insertar nueva incidencia");
@@ -23,8 +23,11 @@ public class VueltaTresEj3 {
                 opcion = sc.nextInt();
                 sc.nextLine();
 
+                // Manejamos con switch los opciones del menu
                 switch (opcion) {
                     case 1:
+                        // En caso 1, se pide ID de ciclista y numero de etapa. Con un metodo auxiliar comprobar() se comprueba si existen estos datos en la tabla. 
+                        // Despues, se inserta todo esto en la tabla incidencia.
                         connection.setAutoCommit(false);
 
                         System.out.print("Escribe ID del ciclista: ");
@@ -65,6 +68,8 @@ public class VueltaTresEj3 {
                             break;
                         }
                     case 2:
+                        // En caso 2, simplemente ejecuta una consulta que se he encargado en sacar las incidencias de la tabla 
+                        // y con un ResultSet se muestran por la pantalla.
                         String sqlParaSacar = "SELECT INCIDENCIA.id_incidencia, CICLISTA.nombre, INCIDENCIA.numero_etapa, INCIDENCIA.tipo " +
                                 "FROM INCIDENCIA JOIN CICLISTA ON INCIDENCIA.id_ciclista = CICLISTA.id_ciclista";
 
@@ -78,6 +83,7 @@ public class VueltaTresEj3 {
 
                         break;
                     case 3:
+                        // En caso 3, se pide ID del ciclista y con esta ID se saca las incidencias.
                         System.out.print("Escribe ID del ciclista: ");
                         int id = sc.nextInt();
 
@@ -104,6 +110,7 @@ public class VueltaTresEj3 {
         }
     }
 
+    // Un metodo auxiliar para comprabar las columnas en tabla
     public static boolean comprobar(Connection conexion, String tabla, String columna, int id) throws SQLException {
         String comprobar = "SELECT COUNT(*) FROM " + tabla + " WHERE " + columna + " = ?";
         PreparedStatement psDeComprueba = conexion.prepareStatement(comprobar);
